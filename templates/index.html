@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ta">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AI Video Generator</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🎬 AI Video Generator</h1>
+
+        <p class="subtitle">
+            Tamil / English Text → Video
+        </p>
+
+        <form method="POST">
+
+            <label for="text">
+                Enter your text
+            </label>
+
+            <textarea
+                id="text"
+                name="text"
+                placeholder="உங்கள் தமிழ் உரையை இங்கே எழுதுங்கள்..."
+                required></textarea>
+
+            <label for="language">
+                Select Language
+            </label>
+
+            <select id="language"
+                    name="language">
+
+                <option value="ta">தமிழ்</option>
+                <option value="en">English</option>
+                <option value="hi">हिन्दी</option>
+                <option value="te">తెలుగు</option>
+                <option value="ml">മലയാളം</option>
+                <option value="kn">ಕನ್ನಡ</option>
+
+            </select>
+
+            <button type="submit">
+                🎥 Generate Video
+            </button>
+
+        </form>
+
+        {% if error %}
+
+        <div class="error">
+            {{ error }}
+        </div>
+
+        {% endif %}
+
+        {% if video %}
+
+        <div class="result">
+
+            <h2>✅ Video Ready!</h2>
+
+            <video controls>
+                <source
+                    src="{{ url_for('download_video', filename=video) }}"
+                    type="video/mp4">
+            </video>
+
+            <a
+                class="download"
+                href="{{ url_for('download_video', filename=video) }}"
+                download>
+                ⬇️ Download MP4
+            </a>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</body>
+
+</html>
